@@ -31,6 +31,10 @@ export const metadata: Metadata = {
     locale: "es_VE",
     siteName: COMPANY_CONFIG.tradeName,
   },
+  // Verificación de propiedad para Google Search Console
+  verification: {
+    google: "-FI9xlSjbVOiRsTGy43fNK7Snw9I0d3oZgBmggCnzhw",
+  },
 };
 
 export default function RootLayout({

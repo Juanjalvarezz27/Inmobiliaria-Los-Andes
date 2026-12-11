@@ -3,10 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* Optimizaciones de rendimiento y cuotas para Vercel Hobby + Neon */
   images: {
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 2678400, // 31 días en caché Edge CDN para no agotar la cuota de 1.000 optimizaciones/mes
-    deviceSizes: [640, 768, 1080, 1280], // Limita anchos máximos evitando generar variantes 4K innecesarias
-    imageSizes: [48, 96, 128, 256, 384], // Variantes para miniaturas y tarjetas
+    formats: ["image/webp"],
+    qualities: [75],
+    minimumCacheTTL: 2678400, // 31 días en caché Edge CDN para minimizar re-transformaciones
+    deviceSizes: [640, 1080], // Solo anchos necesarios para móvil y Hero sin variantes intermedias
+    imageSizes: [384], // Ancho único para tarjetas del catálogo en escritorio
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "plus.unsplash.com" },

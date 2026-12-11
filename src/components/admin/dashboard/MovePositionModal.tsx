@@ -79,6 +79,7 @@ export function MovePositionModal({
                 src={item.property.coverUrl}
                 alt={item.property.title}
                 fill
+                unoptimized
                 sizes="56px"
                 className="object-cover"
               />

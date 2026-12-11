@@ -607,6 +607,7 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                           src={property.agent.avatarUrl}
                           alt={property.agent.name}
                           fill
+                          unoptimized
                           sizes="56px"
                           className="object-cover"
                         />
@@ -631,9 +632,10 @@ export default async function PropertyDetailPage({ params }: PageProps) {
                   <div className="flex items-center gap-3">
                     <div className="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 ring-4 ring-white shadow-[0_8px_20px_-4px_rgba(26,59,38,0.22)] bg-white">
                       <Image
-                        src="/Logo redondo.png"
+                        src="/images/logo-redondo.webp"
                         alt="Inmobiliaria Los Andes"
                         fill
+                        unoptimized
                         sizes="56px"
                         className="object-cover"
                       />

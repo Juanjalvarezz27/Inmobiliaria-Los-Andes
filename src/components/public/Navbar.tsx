@@ -65,12 +65,13 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-3 group shrink-0">
           <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shrink-0 ring-2 ring-brand-accent/40 group-hover:ring-brand-accent shadow-xs group-hover:shadow-md group-hover:shadow-brand-accent/20 transition-all duration-300 bg-white">
             <Image
-              src="/Logo redondo.png"
+              src="/images/logo-redondo.webp"
               alt={COMPANY_CONFIG.tradeName}
               fill
+              unoptimized
+              loading="eager"
               sizes="48px"
               className="object-cover"
-              priority
             />
           </div>
           <div className="flex flex-col">

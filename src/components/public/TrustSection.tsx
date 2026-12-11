@@ -222,9 +222,11 @@ export function TrustSection() {
                     src={item.image}
                     alt={item.title}
                     fill
+                    unoptimized
+                    loading={Math.abs(idx - 2) <= 1 ? "eager" : "lazy"}
+                    decoding="async"
                     sizes="(max-width: 640px) 260px, (max-width: 1024px) 310px, 340px"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    priority={idx === 2}
                   />
 
                   {/* Gradiente desde arriba: zona oscura en el tercio superior para el texto, imagen libre abajo */}

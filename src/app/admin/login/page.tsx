@@ -23,12 +23,13 @@ export default function AdminLoginPage() {
           <Link href="/" className="inline-flex items-center justify-center group" title="Ir al portal web">
             <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-white p-2 shadow-xl border border-neutral-200/90 group-hover:scale-105 transition-all">
               <Image
-                src="/Logo redondo.png"
+                src="/images/logo-redondo.webp"
                 alt={COMPANY_CONFIG.tradeName}
                 fill
+                unoptimized
+                loading="eager"
                 sizes="80px"
                 className="object-contain p-1"
-                priority
               />
             </div>
           </Link>

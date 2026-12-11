@@ -81,7 +81,7 @@ export const CENTRAL_AGENT_OPTION: AgentOption = {
   id: "central-los-andes",
   name: "Inmobiliaria Los Andes",
   position: "Central Los Andes",
-  avatarUrl: "/Logo redondo.png",
+  avatarUrl: "/images/logo-redondo.webp",
 };
 
 // Limite maximo estricto de fotografias por inmueble
@@ -634,6 +634,7 @@ export function PropertyForm({
                     src={img.url}
                     alt={img.caption || `Foto ${idx + 1}`}
                     fill
+                    unoptimized
                     sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover"
                   />
@@ -1144,6 +1145,7 @@ export function PropertyForm({
                       src={selectedAgent.avatarUrl}
                       alt={selectedAgent.name}
                       fill
+                      unoptimized
                       sizes="32px"
                       className="object-cover"
                     />
@@ -1214,6 +1216,7 @@ export function PropertyForm({
                             src={agent.avatarUrl}
                             alt={agent.name}
                             fill
+                            unoptimized
                             sizes="32px"
                             className="object-cover"
                           />

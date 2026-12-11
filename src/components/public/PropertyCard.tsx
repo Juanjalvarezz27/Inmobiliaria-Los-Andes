@@ -11,6 +11,7 @@ import {
   Building2,
 } from "lucide-react";
 import { formatCurrency, formatArea, getInitials } from "@/lib/utils/format";
+import { shouldSkipVercelOptimization } from "@/lib/utils/image";
 import { buildWhatsAppPropertyLink } from "@/lib/utils/whatsapp";
 
 export interface PropertyCardData {
@@ -96,6 +97,7 @@ export function PropertyCard({
           src={mainImage}
           alt={property.title}
           fill
+          unoptimized={shouldSkipVercelOptimization(mainImage)}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
@@ -239,6 +241,7 @@ export function PropertyCard({
                     src={property.agent.avatarUrl}
                     alt={property.agent.name}
                     fill
+                    unoptimized
                     sizes="32px"
                     className="object-cover"
                   />
@@ -259,9 +262,10 @@ export function PropertyCard({
             <div className="flex items-center gap-2 text-xs text-brand-primary font-bold min-w-0">
               <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 ring-2 ring-brand-accent/30 shadow-2xs bg-white">
                 <Image
-                  src="/Logo redondo.png"
+                  src="/images/logo-redondo.webp"
                   alt="Inmobiliaria Los Andes"
                   fill
+                  unoptimized
                   sizes="32px"
                   className="object-cover"
                 />

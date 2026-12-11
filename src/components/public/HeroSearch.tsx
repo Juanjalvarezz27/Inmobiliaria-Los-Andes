@@ -17,6 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { shouldSkipVercelOptimization } from "@/lib/utils/image";
 
 export interface HeroSlide {
   url: string;
@@ -30,7 +31,7 @@ const DEFAULT_HERO_SLIDES: HeroSlide[] = [
     caption: "Residencia Contemporánea",
   },
   {
-    url: "/images/virgen_de_la_paz_0.jpg",
+    url: "/images/virgen_de_la_paz_0.webp",
     caption: "Monumento a la Virgen de la Paz, Trujillo",
   },
   {
@@ -88,6 +89,7 @@ export function HeroSearch({ slides, availableLocations }: HeroSearchProps) {
   // Galeria de imagenes combinando las de base de datos con respaldo de alta resolucion
   const heroImages = slides && slides.length > 0 ? slides : DEFAULT_HERO_SLIDES;
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [hasRotated, setHasRotated] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
 
@@ -112,6 +114,7 @@ export function HeroSearch({ slides, availableLocations }: HeroSearchProps) {
 
     const timer = setInterval(() => {
       if (typeof document !== "undefined" && !document.hidden) {
+        setHasRotated(true);
         setCurrentSlide((prev) => (prev + 1) % heroImages.length);
       }
     }, 6000);
@@ -232,6 +235,12 @@ export function HeroSearch({ slides, availableLocations }: HeroSearchProps) {
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
         {heroImages.map((slide, idx) => {
           const isActive = idx === currentSlide;
+          const nextIdx = (currentSlide + 1) % heroImages.length;
+          const prevIdx = (currentSlide - 1 + heroImages.length) % heroImages.length;
+          // Montar solo el slide activo, el siguiente y el saliente para evitar descargas ociosas
+          if (!isActive && idx !== nextIdx && !(hasRotated && idx === prevIdx)) {
+            return null;
+          }
           return (
             <div
               key={slide.url + idx}
@@ -243,8 +252,10 @@ export function HeroSearch({ slides, availableLocations }: HeroSearchProps) {
                 src={slide.url}
                 alt={slide.caption || "Inmueble de lujo"}
                 fill
+                unoptimized={shouldSkipVercelOptimization(slide.url)}
                 preload={idx === 0}
-                loading={idx === 0 ? "eager" : "lazy"}
+                loading={idx === 0 ? undefined : "lazy"}
+                decoding="async"
                 sizes="100vw"
                 className={`object-cover transform transition-transform duration-[7000ms] ease-out ${
                   isActive ? "scale-110 translate-x-1 -translate-y-1" : "scale-100 translate-x-0 translate-y-0"

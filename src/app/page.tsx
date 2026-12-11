@@ -153,7 +153,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       ? [
           propertySlides[0],
           {
-            url: "/images/virgen_de_la_paz_0.jpg",
+            url: "/images/virgen_de_la_paz_0.webp",
             caption: "Monumento a la Virgen de la Paz, Trujillo",
           },
           ...propertySlides.slice(1),
@@ -164,7 +164,7 @@ export default async function HomePage({ searchParams }: PageProps) {
             caption: "Residencia Contemporánea",
           },
           {
-            url: "/images/virgen_de_la_paz_0.jpg",
+            url: "/images/virgen_de_la_paz_0.webp",
             caption: "Monumento a la Virgen de la Paz, Trujillo",
           },
           {

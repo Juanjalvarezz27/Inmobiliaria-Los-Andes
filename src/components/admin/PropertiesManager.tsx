@@ -207,7 +207,7 @@ export function PropertiesManager({
         description: "Inmuebles corporativos o de asesores pausados",
         icon: (
           <div className="relative w-6 h-6 rounded-full overflow-hidden shrink-0 border border-brand-accent/30 shadow-2xs bg-white">
-            <Image src="/Logo redondo.png" alt="" fill sizes="24px" className="object-cover" />
+            <Image src="/images/logo-redondo.webp" alt="" fill unoptimized sizes="24px" className="object-cover" />
           </div>
         ),
       },
@@ -219,7 +219,7 @@ export function PropertiesManager({
           description: agent.position || "Asesor Inmobiliario",
           icon: agent.avatarUrl ? (
             <div className="relative w-6 h-6 rounded-full overflow-hidden shrink-0 border border-neutral-200 shadow-2xs">
-              <Image src={agent.avatarUrl} alt="" fill sizes="24px" className="object-cover" />
+              <Image src={agent.avatarUrl} alt="" fill unoptimized sizes="24px" className="object-cover" />
             </div>
           ) : (
             <div className="w-6 h-6 rounded-full bg-neutral-100 border border-neutral-200 flex items-center justify-center shrink-0">
@@ -833,9 +833,10 @@ export function PropertiesManager({
                           }`}>
                             {isCentral ? (
                               <Image
-                                src="/Logo redondo.png"
+                                src="/images/logo-redondo.webp"
                                 alt="Central Los Andes"
                                 fill
+                                unoptimized
                                 sizes="28px"
                                 className="object-cover"
                               />
@@ -844,6 +845,7 @@ export function PropertiesManager({
                                 src={p.agent.avatarUrl}
                                 alt={p.agent.name}
                                 fill
+                                unoptimized
                                 sizes="28px"
                                 className="object-cover"
                               />

@@ -203,6 +203,7 @@ function AgentFormContent({
                 src={previewUrl}
                 alt="Vista previa del asesor"
                 fill
+                unoptimized
                 sizes="128px"
                 className="object-cover object-top"
               />

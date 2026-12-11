@@ -79,7 +79,8 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
           src={currentImage.url}
           alt={currentImage.caption || `${title} - Foto ${selectedIndex + 1}`}
           fill
-          priority
+          unoptimized
+          preload
           sizes="(max-width: 1024px) 100vw, 68vw"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-102 cursor-pointer"
           onClick={() => setIsLightboxOpen(true)}
@@ -157,6 +158,9 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
                   src={img.url}
                   alt={img.caption || `Miniatura ${idx + 1}`}
                   fill
+                  unoptimized
+                  loading="lazy"
+                  decoding="async"
                   sizes="96px"
                   className="object-cover"
                 />
@@ -199,9 +203,10 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
                 src={currentImage.url}
                 alt={currentImage.caption || title}
                 fill
+                unoptimized
+                preload
                 sizes="100vw"
                 className="object-contain"
-                priority
               />
             </div>
 
@@ -248,6 +253,9 @@ export function PropertyGallery({ images, title }: PropertyGalleryProps) {
                       src={img.url}
                       alt={`Miniatura ${idx + 1}`}
                       fill
+                      unoptimized
+                      loading="lazy"
+                      decoding="async"
                       sizes="64px"
                       className="object-cover"
                     />

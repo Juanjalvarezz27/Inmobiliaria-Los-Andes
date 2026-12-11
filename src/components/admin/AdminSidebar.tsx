@@ -87,12 +87,13 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="relative w-12 h-12 rounded-2xl overflow-hidden shrink-0 ring-2 ring-brand-accent/50 shadow-md bg-white/10 flex items-center justify-center">
             <Image
-              src="/Logo redondo.png"
+              src="/images/logo-redondo.webp"
               alt={COMPANY_CONFIG.tradeName}
               fill
+              unoptimized
+              loading="eager"
               sizes="48px"
               className="object-cover"
-              priority
             />
           </div>
           <div className="min-w-0">
@@ -148,9 +149,10 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 ring-2 ring-brand-accent/50 shadow-sm bg-white/10 flex items-center justify-center">
               <Image
-                src="/Logo redondo.png"
+                src="/images/logo-redondo.webp"
                 alt={COMPANY_CONFIG.tradeName}
                 fill
+                unoptimized
                 sizes="40px"
                 className="object-cover"
               />
@@ -261,7 +263,7 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                   className="relative w-9 h-9 rounded-full overflow-hidden border border-white/20 bg-white/10 flex items-center justify-center shadow-sm"
                   title={`${user.name} (${user.email})`}
                 >
-                  <Image src="/Logo redondo.png" alt={user.name} fill sizes="36px" className="object-cover" />
+                  <Image src="/images/logo-redondo.webp" alt={user.name} fill unoptimized sizes="36px" className="object-cover" />
                 </div>
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-neutral-900 absolute -bottom-0.5 -right-0.5 shadow-xs" />
               </div>
@@ -313,12 +315,13 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
             <div className="flex items-center gap-3 min-w-0 pr-1">
               <div className="relative w-11 h-11 rounded-full overflow-hidden shrink-0 ring-2 ring-white/40 shadow-lg shadow-black/40 bg-white/10 flex items-center justify-center">
                 <Image
-                  src="/Logo redondo.png"
+                  src="/images/logo-redondo.webp"
                   alt={COMPANY_CONFIG.tradeName}
                   fill
+                  unoptimized
+                  loading="eager"
                   sizes="44px"
                   className="object-cover"
-                  priority
                 />
               </div>
 
@@ -335,12 +338,13 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
             <div className="flex items-center justify-center w-full">
               <div className="relative w-11 h-11 rounded-full overflow-hidden shrink-0 ring-2 ring-white/40 shadow-md bg-white/10 flex items-center justify-center">
                 <Image
-                  src="/Logo redondo.png"
+                  src="/images/logo-redondo.webp"
                   alt={COMPANY_CONFIG.tradeName}
                   fill
+                  unoptimized
+                  loading="eager"
                   sizes="44px"
                   className="object-cover"
-                  priority
                 />
               </div>
             </div>
@@ -467,7 +471,7 @@ export function AdminSidebar({ user }: AdminSidebarProps) {
                   className="relative w-9 h-9 rounded-full overflow-hidden border border-white/20 bg-white/10 flex items-center justify-center shadow-sm"
                   title={`${user.name} (${user.email})`}
                 >
-                  <Image src="/Logo redondo.png" alt={user.name} fill sizes="36px" className="object-cover" />
+                  <Image src="/images/logo-redondo.webp" alt={user.name} fill unoptimized sizes="36px" className="object-cover" />
                 </div>
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-neutral-900 absolute -bottom-0.5 -right-0.5 shadow-xs" />
               </div>

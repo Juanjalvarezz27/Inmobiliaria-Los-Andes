@@ -153,9 +153,11 @@ export function FeaturedAgentsSection({ agents, totalAgents }: FeaturedAgentsSec
             src="/images/andes-venezuela.webp"
             alt="Cordillera de los Andes venezolanos, Mérida"
             fill
+            unoptimized
+            loading="lazy"
+            decoding="async"
             sizes="100vw"
             className="object-cover object-[center_30%] scale-105"
-            priority={false}
           />
           {/* Velo traslucido: preserva la nitidez del paisaje andino con tono calido natural */}
           <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-stone-900/15 to-[#160f0b]/40" />
@@ -330,7 +332,10 @@ export function FeaturedAgentsSection({ agents, totalAgents }: FeaturedAgentsSec
                             src={agent.avatarUrl}
                             alt={agent.name}
                             fill
-                            sizes="(max-width: 640px) 100vw, 280px"
+                            unoptimized
+                            loading={absDiff <= 1 ? "eager" : "lazy"}
+                            decoding="async"
+                            sizes="(max-width: 640px) 250px, 280px"
                             className="object-cover object-center rounded-[20px] transition-transform duration-500 ease-out group-hover:scale-105"
                           />
                         ) : (

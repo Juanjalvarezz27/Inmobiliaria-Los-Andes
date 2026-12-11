@@ -136,9 +136,10 @@ export default async function AgentDetailPage({ params }: PageProps) {
                 }
                 alt={agent.name}
                 fill
+                unoptimized
+                loading="eager"
                 sizes="(max-width: 640px) 88px, 96px"
                 className={`object-cover ${!agent.isActive ? "grayscale contrast-90 opacity-75" : ""}`}
-                priority
               />
             </div>
 

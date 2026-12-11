@@ -384,6 +384,7 @@ export function AgentManager({ agents }: { agents: AgentItem[] }) {
                       }
                       alt={agent.name}
                       fill
+                      unoptimized
                       sizes="(max-width: 768px) 100vw, 380px"
                       loading="lazy"
                       decoding="async"

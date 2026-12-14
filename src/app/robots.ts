@@ -11,7 +11,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/admin/*"],
+        // Evita que crawlers consuman transformaciones de imagen en Vercel
+        disallow: ["/admin/", "/admin/*", "/_next/image"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
